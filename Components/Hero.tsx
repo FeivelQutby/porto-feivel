@@ -99,19 +99,6 @@ export default function Hero() {
                     BASED IN JAKARTA.
                 </h1>
 
-                {/* Deck — the subhead that bridges headline to bio */}
-                {/* <p style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 'clamp(13px, 1.5vw, 12px)',
-                    color: '#444',
-                    lineHeight: 1.6,
-                    maxWidth: 640,
-                    marginBottom: 16,
-                }}>
-                    Reporting live from the intersection of code and design — turning
-                    ambiguous problems into interfaces people actually enjoy using.
-                </p> */}
-
                 <hr style={{ border: 'none', borderTop: '1px solid #0a0a0a', marginBottom: 0 }} />
 
                 <div style={{
@@ -124,8 +111,6 @@ export default function Hero() {
                     textTransform: 'uppercase',
                     color: '#888',
                 }}>
-                    <span></span>
-                    <span>Page 1 of 1</span>
                 </div>
             </div>
 
@@ -190,7 +175,7 @@ export default function Hero() {
                         padding: '48px 40px',
                         display: 'flex',
                         flexDirection: 'column',
-                        justifyContent: 'center',
+                        justifyContent: 'flex-start',
                         gap: 24,
                     }}
                 >

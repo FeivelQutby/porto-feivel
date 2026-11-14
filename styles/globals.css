@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500&display=swap');
+
 
 * {
   margin: 0;
@@ -34,7 +36,7 @@ main {
   --gray: #888;
   --border: rgba(0, 0, 0, 0.15);
   --font-serif: 'Playfair Display', serif;
-  --font-typewriter: 'Special Elite', cursive;
+  --font-typewriter: 'Courier Prime', monospace;
   --font-mono: 'Courier Prime', monospace;
 }
 
@@ -736,5 +738,91 @@ body {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+  }
+}
+
+/* ---------- Work body format variants ---------- */
+
+/* specsheet — Role/Stack/Timeline/Outcome rows instead of prose */
+.work-main--specsheet {
+  justify-content: flex-start;
+}
+
+.work-spec {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  max-width: 560px;
+}
+
+.work-spec-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.15);
+}
+
+.work-spec-row:last-child {
+  border-bottom: none;
+}
+
+.work-spec-label {
+  font-family: var(--font-typewriter);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+  padding: 12px 14px;
+  border-right: 0.5px solid rgba(0, 0, 0, 0.15);
+}
+
+.work-spec-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #0a0a0a;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
+.work-spec-summary {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #555;
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+/* photo-essay — image dominant, one line of caption, nothing else */
+.work-main--essay {
+  gap: 16px;
+}
+
+.work-image--full {
+  flex: 1;
+  max-height: none;
+}
+
+.work-essay-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.work-essay-caption {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-style: italic;
+  color: #444;
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+@media (max-width: 600px) {
+  .work-spec-row {
+    grid-template-columns: 100px 1fr;
+  }
+
+  .work-essay-footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

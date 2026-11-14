@@ -135,16 +135,8 @@ export default function Projects() {
                         ref={el => { pageRefs.current[index] = el }}
                     >
                         <div className="work-page-content">
-
-                            {/* Top bar — dateline + running page count across the whole site */}
-                            <div className="work-topbar">
-                                <span>No. {project.id} · {project.year}</span>
-                                <span>Page {index + 2} of {projects.length + 1}</span>
-                            </div>
-
                             {/* Headline block */}
                             <div className="work-header">
-                                <span className="work-byline">By Feivel Qutby</span>
                                 <h2 className="work-title">{project.title}</h2>
                                 <div className="work-tags">
                                     {project.tags.map(tag => (

@@ -3,55 +3,149 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Image from 'next/image'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export const projects = [
+type ProjectDetail = {
+    label: string
+    value: string
+}
+
+type ProjectImage = {
+    id: string
+    title: string
+    src?: string
+    alt?: string
+    fit?: 'cover' | 'contain'
+}
+
+type Project = {
+    id: string
+    title: string
+    desc: string
+    body: string
+    tags: string[]
+    link: string | null
+    year?: string
+    role?: string
+    imageSurface?: 'paper'
+    image?: {
+        src: string
+        alt: string
+    }
+    gallery?: ProjectImage[]
+    details?: ProjectDetail[]
+}
+
+export const projects: Project[] = [
     {
         id: '01',
-        title: 'Project Title One',
-        desc: 'A short but punchy description of what this project does, why it exists, and what problem it solves.',
-        body: 'A short but punchy description of what this project does, why it exists, and what problem it solves. Expand this into two or three sentences covering the problem you set out to solve, the approach you took, and the outcome — this is the space for the actual story, not just a tagline.',
-        tags: ['Next.js', 'Postgres'],
-        link: '#',
-        year: '2024',
+        title: 'BuddyGuard',
+        desc: 'Safe Place Navigator for Safer Urban Mobility',
+        body: 'BuddyGuard is an iOS safety app designed to help women walking alone at night reach support more easily.',
+        tags: ['SwiftUI', 'Firebase', 'MapKit', 'CoreLocation', 'WatchKit'],
+        link: null,
+        role: 'Researcher & Tech Lead · Team Project',
+        image: {
+            src: '/BuddyGuard/ui.png',
+            alt: 'BuddyGuard iPhone and Apple Watch interface overview showing safety and location features',
+        },
+        gallery: [
+            {
+                id: '02',
+                title: 'Police station research visit',
+                src: '/BuddyGuard/polres.png',
+                alt: 'Project team meeting at a police station, with public safety information displayed behind them',
+            },
+            {
+                id: '03',
+                title: 'Team work session',
+                src: '/BuddyGuard/Exhib.jpeg',
+                alt: 'BuddyGuard team with app displays and project materials during a work session',
+                fit: 'cover',
+            },
+            {
+                id: '04',
+                title: 'BuddyGuard team',
+                src: '/BuddyGuard/afterReview.jpeg',
+                alt: 'BuddyGuard project team standing together in front of the project display',
+                fit: 'cover',
+            },
+        ],
+        details: [
+            {
+                label: 'The challenge',
+                value: 'Many women feel unsafe walking alone at night and may not know what to do or how to reach help when that feeling starts.',
+            },
+            {
+                label: 'My contribution',
+                value: 'Led user research and app architecture for a team building a SwiftUI safety app with Firebase and location services.',
+            },
+            {
+                label: 'Design approach',
+                value: 'Keep the first response simple: guide someone to a nearby safe place, share their live location, notify trusted contacts, and connect them with emergency support in one flow.',
+            },
+            {
+                label: 'Technology',
+                value: 'SwiftUI, WatchKit, Firebase, Cloudflare Worker, AppIntents, MapKit, CoreLocation, WidgetKit, ActivityKit, WatchConnectivity, UserNotifications, GoogleSignIn, Foundation, UIKit.',
+            },
+        ],
     },
     {
         id: '02',
-        title: 'Project Title Two',
-        desc: 'A short but punchy description of what this project does, why it exists, and what problem it solves.',
-        body: 'A short but punchy description of what this project does, why it exists, and what problem it solves. Expand this into two or three sentences covering the problem you set out to solve, the approach you took, and the outcome — this is the space for the actual story, not just a tagline.',
-        tags: ['React', 'Supabase'],
-        link: '#',
-        year: '2024',
-    },
-    {
-        id: '03',
-        title: 'Project Title Three',
-        desc: 'A short but punchy description of what this project does, why it exists, and what problem it solves.',
-        body: 'A short but punchy description of what this project does, why it exists, and what problem it solves. Expand this into two or three sentences covering the problem you set out to solve, the approach you took, and the outcome — this is the space for the actual story, not just a tagline.',
-        tags: ['Node.js', 'Docker'],
-        link: '#',
-        year: '2023',
-    },
-    {
-        id: '04',
-        title: 'Project Title Four',
-        desc: 'A short but punchy description of what this project does, why it exists, and what problem it solves.',
-        body: 'A short but punchy description of what this project does, why it exists, and what problem it solves. Expand this into two or three sentences covering the problem you set out to solve, the approach you took, and the outcome — this is the space for the actual story, not just a tagline.',
-        tags: ['Node.js', 'Docker'],
-        link: '#',
-        year: '2023',
-    },
-    {
-        id: '05',
-        title: 'Project Title Five',
-        desc: 'A short but punchy description of what this project does, why it exists, and what problem it solves.',
-        body: 'A short but punchy description of what this project does, why it exists, and what problem it solves. Expand this into two or three sentences covering the problem you set out to solve, the approach you took, and the outcome — this is the space for the actual story, not just a tagline.',
-        tags: ['Node.js', 'Docker'],
-        link: '#',
-        year: '2022',
-    },
+        title: 'MangGO',
+        desc: 'Companion App for IoT-Powered Mango Grading',
+        body: 'MangGO is an IoT mango-grading system with a companion app. It combines computer vision and sensor data to assess mango size, color, weight, and visible skin defects, aiming to make grading faster and more consistent than manual inspection.',
+        tags: ['IoT', 'Computer Vision', 'ESP32', 'Core ML', 'BLE'],
+        link: null,
+        role: 'Team Project · Researcher, Tech Lead & IoT Product Designer/Developer',
+        imageSurface: 'paper',
+        image: {
+            src: '/MangGO/data-network.png',
+            alt: 'ESP32 gathers sensor readings, sends them over BLE to an iPhone for Core ML processing, then stores results in a database over Wi-Fi',
+        },
+        gallery: [
+            {
+                id: '02',
+                title: 'MangGO at project exhibition',
+                src: '/MangGO/ExhibitionMangGo.jpeg',
+                alt: 'MangGO team presenting the grading system, prototype, and project boards at an exhibition',
+                fit: 'cover',
+            },
+            {
+                id: '03',
+                title: 'Prototyping the electronics',
+                src: '/MangGO/solder.jpeg',
+                alt: 'Team members soldering and testing electronics for the MangGO grading device',
+                fit: 'cover',
+            },
+            {
+                id: '04',
+                title: 'Physical device concept',
+                src: '/MangGO/physical-design.png',
+                alt: 'Hand-drawn physical concept for a mango grader with a camera, lights, sensors, servo, and capture button',
+            },
+        ],
+        details: [
+            {
+                label: 'The challenge',
+                value: 'Manual visual inspection is subjective and time-consuming, making consistent grading difficult at scale and increasing the chance of missed defects.',
+            },
+            {
+                label: 'My contribution',
+                value: 'Directed user research and technical design for the team’s IoT grading system and companion app.',
+            },
+            {
+                label: 'Design approach',
+                value: 'Use a guided scan cycle: load the mango, scan one side, flip and measure it, scan the other side, then show the grade.',
+            },
+            {
+                label: 'Technology',
+                value: 'ESP32, camera, Time-of-Flight sensor, load cell, servo, LED strip, BLE, Wi-Fi, iPhone, Core ML, and database.',
+            },
+        ],
+    }
 ]
 
 // Kept for reuse elsewhere (e.g. Footer) now that each project gets its own
@@ -126,18 +220,30 @@ export default function Projects() {
 
                 const nextHref = isLast ? '#contact' : `#${getSectionId(index + 1)}`
                 const nextLabel = isLast ? 'Get In Touch' : `Next: ${projects[index + 1].title}`
+                const gallery = project.gallery ?? [
+                    { id: '02', title: 'Image placeholder' },
+                    { id: '03', title: 'Image placeholder' },
+                    { id: '04', title: 'Image placeholder' },
+                ]
+                const details = project.details ?? [
+                    { label: 'My role', value: 'Add your role and contribution here.' },
+                    { label: 'Outcome', value: 'Add the result or what you learned.' },
+                    { label: 'Technology', value: project.tags.join(', ') },
+                ]
 
                 return (
                     <section
                         key={project.id}
                         id={sectionId}
-                        className="snap-section work-page"
+                        className="snap-section work-page work-page--feature"
                         ref={el => { pageRefs.current[index] = el }}
                     >
                         <div className="work-page-content">
                             {/* Headline block */}
                             <div className="work-header">
+                                {project.role && <span className="work-byline">{project.role}</span>}
                                 <h2 className="work-title">{project.title}</h2>
+                                {project.role && <p className="work-deck">{project.desc}</p>}
                                 <div className="work-tags">
                                     {project.tags.map(tag => (
                                         <span key={tag} className="work-tag">{tag}</span>
@@ -146,22 +252,77 @@ export default function Projects() {
                             </div>
 
                             {/* Image + copy */}
-                            <div className="work-main">
-                                <div className="work-image">
-                                    <svg width="100%" height="100%" className="work-image-grid">
-                                        <line x1="33%" y1="0" x2="33%" y2="100%" stroke="#0a0a0a" strokeWidth="0.5" />
-                                        <line x1="66%" y1="0" x2="66%" y2="100%" stroke="#0a0a0a" strokeWidth="0.5" />
-                                        <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#0a0a0a" strokeWidth="0.5" />
-                                    </svg>
-                                    <span className="work-image-label">Preview</span>
+                            <div className="work-main work-main--feature">
+                                <div className="work-feature-visual">
+                                    <figure className="work-feature-cover">
+                                        {project.image ? (
+                                            <div className={`work-feature-image${project.imageSurface === 'paper' ? ' work-feature-image--paper' : ''}`}>
+                                                <Image
+                                                    src={project.image.src}
+                                                    alt={project.image.alt}
+                                                    fill
+                                                    sizes="(max-width: 768px) 100vw, 55vw"
+                                                    className="work-feature-art"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div
+                                                className="work-feature-image work-feature-image--placeholder"
+                                                role="img"
+                                                aria-label={`${project.title} main image placeholder`}
+                                            />
+                                        )}
+                                        <figcaption className="work-caption">
+                                            {project.image ? `Fig. 01 — ${project.title}` : 'Fig. 01 — Main image placeholder'}
+                                        </figcaption>
+                                    </figure>
+
+                                    <div className="work-gallery" role="group" aria-label={`${project.title} supporting images`}>
+                                        {gallery.map(image => (
+                                            <figure className="work-gallery-item" key={image.id}>
+                                                {image.src ? (
+                                                    <div className={`work-gallery-image${project.imageSurface === 'paper' ? ' work-gallery-image--paper' : ''}`}>
+                                                        <Image
+                                                            src={image.src}
+                                                            alt={image.alt ?? image.title}
+                                                            fill
+                                                            sizes="(max-width: 768px) 33vw, 18vw"
+                                                            className={`work-gallery-art${image.fit === 'cover' ? ' work-gallery-art--cover' : ''}`}
+                                                        />
+                                                    </div>
+                                                ) : (
+                                                    <div
+                                                        className="work-gallery-image work-gallery-image--placeholder"
+                                                        role="img"
+                                                        aria-label={`${project.title} ${image.title}`}
+                                                    />
+                                                )}
+                                                <figcaption className="work-gallery-caption">
+                                                    <span>Fig. {image.id}</span>
+                                                    {image.title}
+                                                </figcaption>
+                                            </figure>
+                                        ))}
+                                    </div>
                                 </div>
-                                <span className="work-caption">Fig. {project.id} — {project.title}</span>
 
-                                <p className="work-desc">{project.body}</p>
+                                <div className="work-feature-copy">
+                                    <p className="work-desc">{project.body}</p>
+                                    <dl className="work-spec">
+                                        {details.map(detail => (
+                                            <div className="work-spec-row" key={detail.label}>
+                                                <dt className="work-spec-label">{detail.label}</dt>
+                                                <dd className="work-spec-value">{detail.value}</dd>
+                                            </div>
+                                        ))}
+                                    </dl>
 
-                                <a href={project.link} target="_blank" rel="noreferrer" className="work-link">
-                                    Read Full Story →
-                                </a>
+                                    {project.link && project.link !== '#' && (
+                                        <a href={project.link} target="_blank" rel="noreferrer" className="work-link">
+                                            Read Full Story →
+                                        </a>
+                                    )}
+                                </div>
                             </div>
 
                             {/* Prev / Next — scrolls to the adjacent snap page, no separate carousel logic */}

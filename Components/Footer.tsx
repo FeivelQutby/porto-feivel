@@ -4,7 +4,7 @@ import { projects, stack, ads, getSectionId } from './Projects'
 
 export default function Footer() {
     const year = new Date().getFullYear()
-    const totalPages = projects.length + 2 // Hero + each project + this page
+    const totalPages = projects.length + 3 // Hero, mentorship, each project, and this page
     const lastProject = projects[projects.length - 1]
     const lastProjectHref = `#${getSectionId(projects.length - 1)}`
 

@@ -69,7 +69,8 @@ export default function Hero() {
             >
                 <span className="issue-label">Inside This Issue</span>
 
-                <nav style={{ display: 'flex', gap: 24 }}>
+                <nav style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                    <a href="#mentorship" className="issue-link">Mentorship →</a>
                     <a href="#work" className="issue-link">Selected Work →</a>
                     <a href="#contact" className="issue-link">Get In Touch →</a>
                 </nav>
@@ -94,9 +95,9 @@ export default function Hero() {
                     color: '#0a0a0a',
                     marginBottom: 16,
                 }}>
-                    DEVELOPER.<br />
+                    iOS DEVELOPER.<br />
                     TECH MENTOR.<br />
-                    BASED IN JAKARTA.
+                    PRODUCT BUILDER.
                 </h1>
 
                 <hr style={{ border: 'none', borderTop: '1px solid #0a0a0a', marginBottom: 0 }} />
@@ -202,20 +203,19 @@ export default function Hero() {
                         Feivel Qutby
                     </h2>
 
-                    <blockquote style={{
+                    <p style={{
                         borderLeft: '3px solid #0a0a0a',
                         paddingLeft: 16,
                         fontFamily: 'var(--font-mono)',
                         fontSize: 12,
-                        fontStyle: 'italic',
                         color: '#444',
                         lineHeight: 1.7,
                         margin: 0,
                     }}>
-                        Every project taught me something I didn't know I needed.
-                    </blockquote>
+                        iOS developer and coding mentor with SwiftUI experience. I taught programming fundamentals to 70+ students, tracking progress through projects and exams. As an Apple Developer Academy @ BINUS learner, I bring a first-hand perspective on challenge-based learning.
+                    </p>
 
-                    <a href="/resume.pdf" target="_blank" rel="noreferrer" className="gazette-btn">
+                    <a href="/resume.pdf" download="Feivel-Qutby-iOS-Resume.pdf" className="gazette-btn">
                         Download the Gazette (Résumé) ↓
                     </a>
 
@@ -251,7 +251,7 @@ export default function Hero() {
                     textTransform: 'uppercase',
                     color: '#aaa',
                 }}>
-                    ↓ scroll for work
+                    ↓ scroll for mentorship & work
                 </span>
             </div>
         </section>

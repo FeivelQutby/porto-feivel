@@ -108,10 +108,9 @@ export const projects: Project[] = [
         gallery: [
             {
                 id: '02',
-                title: 'MangGO at project exhibition',
-                src: '/MangGO/ExhibitionMangGo.jpeg',
-                alt: 'MangGO team presenting the grading system, prototype, and project boards at an exhibition',
-                fit: 'cover',
+                title: 'Physical device concept',
+                src: '/MangGO/physical-design.png',
+                alt: 'Hand-drawn physical concept for a mango grader with a camera, lights, sensors, servo, and capture button',
             },
             {
                 id: '03',
@@ -122,9 +121,10 @@ export const projects: Project[] = [
             },
             {
                 id: '04',
-                title: 'Physical device concept',
-                src: '/MangGO/physical-design.png',
-                alt: 'Hand-drawn physical concept for a mango grader with a camera, lights, sensors, servo, and capture button',
+                title: 'MangGO at project exhibition',
+                src: '/MangGO/ExhibitionMangGo.jpeg',
+                alt: 'MangGO team presenting the grading system, prototype, and project boards at an exhibition',
+                fit: 'cover',
             },
         ],
         details: [
@@ -145,6 +145,59 @@ export const projects: Project[] = [
                 value: 'ESP32, camera, Time-of-Flight sensor, load cell, servo, LED strip, BLE, Wi-Fi, iPhone, Core ML, and database.',
             },
         ],
+    },
+    {
+        id: '03',
+        title: 'Tumpuak',
+        desc: 'A Tilt-to-Balance Nasi Padang Game',
+        body: 'Tumpuak turns the “Compact” theme into a chaotic Nasi Padang lunch rush. Players tilt their iPhone to move the waiter, catch incoming plates, and stack as many as possible before time runs out.',
+        tags: ['Game Jam', 'iOS', 'Gyroscope', 'Haptics', '2D Illustration'],
+        link: null,
+        role: 'Game Developer · Game Jam Team',
+        image: {
+            src: '/Tumpuak/Gameplay.png',
+            alt: 'Tumpuak gameplay showing a waiter balancing dishes, with a timer and plate count on screen',
+        },
+        gallery: [
+            {
+                id: '02',
+                title: 'Start screen & art direction',
+                src: '/Tumpuak/StartView.png',
+                alt: 'Tumpuak title screen with the game logo, a Padang dish, and a start button',
+            },
+            {
+                id: '03',
+                title: 'Team & game at the exhibition',
+                src: '/Tumpuak/exhibramean.jpeg',
+                alt: 'Tumpuak team posing beside the game poster, monitor, and exhibition display',
+                fit: 'cover',
+            },
+            {
+                id: '04',
+                title: 'Tumpuak at the exhibition',
+                src: '/Tumpuak/exhibtumpuak.jpeg',
+                alt: 'Tumpuak exhibition display with a game poster, gameplay on a monitor, and a laptop',
+                fit: 'cover',
+            },
+        ],
+        details: [
+            {
+                label: 'My contribution',
+                value: 'As the game developer, I shaped the concept and implemented the gameplay mechanics and design decisions developed through team discussions.',
+            },
+            {
+                label: 'Core loop',
+                value: 'Tilt the phone to steer the waiter, position their hands to catch plates, and keep the growing stack balanced until the timer runs out.',
+            },
+            {
+                label: 'Worldbuilding',
+                value: 'A Rumah Gadang-inspired logo, illustrated Padang warung, orange uniform, Minang-inspired music, crowd sounds, and familiar dishes carry the setting throughout the game.',
+            },
+            {
+                label: 'iPhone interaction',
+                value: 'Gyroscope steering makes the phone part of the waiter’s balance, while haptics add tactile feedback as players catch and handle plates.',
+            },
+        ],
     }
 ]
 
@@ -160,25 +213,11 @@ export const stack = [
 
 export const ads = [
     {
-        label: 'Notice',
-        headline: 'Available for Hire',
-        body: 'Open to full-time roles & freelance projects.',
-        cta: 'hello@feivel.dev',
-        href: 'mailto:hello@feivel.dev',
-    },
-    {
-        label: 'Services',
-        headline: 'Tech Mentoring',
-        body: "Need guidance on your project or career? Let's talk.",
-        cta: 'Book a session →',
-        href: 'mailto:hello@feivel.dev',
-    },
-    {
-        label: 'Classified',
-        headline: 'Need a Website?',
-        body: 'Fast, clean, and built to last. No templates.',
-        cta: 'Get in touch →',
-        href: 'mailto:hello@feivel.dev',
+        label: 'Open to Opportunities',
+        headline: 'iOS Developer & Tech Mentor',
+        body: 'Interested in a role or collaboration? Let’s talk.',
+        cta: 'Email me →',
+        href: 'mailto:feivelint@gmail.com',
     },
 ]
 
@@ -215,8 +254,8 @@ export default function Projects() {
                 const isFirst = index === 0
                 const isLast = index === projects.length - 1
 
-                const prevHref = isFirst ? '#hero' : `#${getSectionId(index - 1)}`
-                const prevLabel = isFirst ? 'Back to Front Page' : `Prev: ${projects[index - 1].title}`
+                const prevHref = isFirst ? '#mentorship' : `#${getSectionId(index - 1)}`
+                const prevLabel = isFirst ? 'Back to Mentorship' : `Prev: ${projects[index - 1].title}`
 
                 const nextHref = isLast ? '#contact' : `#${getSectionId(index + 1)}`
                 const nextLabel = isLast ? 'Get In Touch' : `Next: ${projects[index + 1].title}`

@@ -88,7 +88,7 @@ export default function Hero() {
 
                 <h1 style={{
                     fontFamily: 'var(--font-serif)',
-                    fontSize: 'clamp(40px, 7vw, 64px)',
+                    fontSize: 'clamp(28px, 7.8vw, 64px)',
                     fontWeight: 900,
                     lineHeight: 0.95,
                     letterSpacing: '0px',
@@ -116,70 +116,54 @@ export default function Hero() {
             </div>
 
             {/* Hero body */}
-            <div
-                ref={bodyRef}
-                style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1px 1fr',
-                    flex: 1,
-                    minHeight: 0,
-                }}>
+            <div ref={bodyRef} className="hero-body">
 
-                {/* Foto */}
-                <div className="photo-frame"
-                    style={{
-                        background: '#e8e6e0',
-                        position: 'relative',
-                    }}
-                >
-                    <span style={{
-                        position: 'absolute',
-                        bottom: 16,
-                        left: 20,
-                        fontFamily: 'var(--font-typewriter)',
-                        fontSize: 9,
-                        letterSpacing: '0.1em',
-                        textTransform: 'uppercase',
-                        color: '#aaa',
-                        zIndex: 1,
-                    }}>
-                        Fig. 01 — Profile
-                    </span>
-                    <div style={{
-                        width: '100%',
-                        height: '100%',
-                        position: 'absolute',
-                        top: 0,
-                        left: 10,
-                        overflow: 'hidden',
-                    }}>
-                        <img
-                            src="/ppkoran.jpeg"
-                            alt="Profile Image"
-                            style={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'cover',
-                                objectPosition: 'center 40%',
-                                filter: 'grayscale(90%) sepia(35%) contrast(1.2) brightness(0.8)',
-                            }}
-                        />
+                {/* Foto — laid out like a profile spread: column, portrait, column */}
+                <div className="photo-frame hero-photo">
+                    <div className="hero-spread">
+                        <div className="hero-column">
+                            <span className="hero-column-kicker">In-Depth Profile</span>
+                            <h3 className="hero-column-title">Research First, Then Code</h3>
+                            <p>
+                                At the Apple Developer Academy, each project started with
+                                user research, a PRD, and hi-fi prototypes before any
+                                development.
+                            </p>
+                            <div className="hero-column-stat">
+                                <strong>30+</strong>
+                                <span>playtests for JASTIP, a board game with a companion app</span>
+                            </div>
+                            <span className="hero-column-caption">Fig. 01 — Profile</span>
+                        </div>
+
+                        <div className="hero-portrait">
+                            <img src="/profile.jpg" alt="Feivel Qutby at the Apple Developer Academy @ BINUS" />
+                        </div>
+
+                        <div className="hero-column">
+                            <span className="hero-column-kicker">Selected Work</span>
+                            <h3 className="hero-column-title">Three Builds Worth Reading</h3>
+                            <a href="#work" className="hero-column-story">
+                                <strong>BuddyGuard</strong>
+                                <span>Finding a safe place when walking alone at night.</span>
+                            </a>
+                            <a href="#project-02" className="hero-column-story">
+                                <strong>MangGO</strong>
+                                <span>IoT and computer vision that grade mangoes.</span>
+                            </a>
+                            <a href="#project-03" className="hero-column-story">
+                                <strong>Tumpuak</strong>
+                                <span>A tilt-to-balance Nasi Padang lunch rush.</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 {/* Divider */}
-                <div style={{ background: 'rgba(0,0,0,0.15)' }} />
+                <div className="hero-divider" />
 
                 {/* Bio */}
-                <div
-                    style={{
-                        padding: '48px 40px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'flex-start',
-                        gap: 24,
-                    }}
-                >
+                <div className="hero-bio">
                     <span style={{
                         fontFamily: 'var(--font-typewriter)',
                         fontSize: 10,

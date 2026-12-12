@@ -60,6 +60,26 @@ export default function Mentorship() {
                 </div>
             </div>
 
+            <article className="mentorship-story">
+                <div className="mentorship-story-heading">
+                    <span className="mentorship-label">Mentoring in practice</span>
+                    <h3>Helping students reason through code</h3>
+                </div>
+                <div className="mentorship-story-copy">
+                    <p>
+                        When students are unsure how programming logic works, I adapt my explanation
+                        instead of repeating the same one. I use quick trivia quizzes—sometimes about
+                        the current lesson, sometimes revisiting earlier concepts—to help them recall
+                        coding fundamentals.
+                    </p>
+                    <p>
+                        Nearly three years in education have taught me to look for an approach that
+                        fits each learner. When students ask follow-up questions, I treat them as a
+                        cue to clarify what is still unclear, rather than assume the explanation landed.
+                    </p>
+                </div>
+            </article>
+
             <aside className="mentorship-perspective">
                 <div>
                     <span className="mentorship-label">Learner-side perspective</span>

@@ -27,6 +27,7 @@ type Project = {
     body: string
     tags: string[]
     link: string | null
+    linkLabel?: string
     year?: string
     role?: string
     imageSurface?: 'paper'
@@ -45,7 +46,8 @@ export const projects: Project[] = [
         desc: 'Safe Place Navigator for Safer Urban Mobility',
         body: 'BuddyGuard is an iOS safety app designed to help women walking alone at night reach support more easily.',
         tags: ['SwiftUI', 'Firebase', 'MapKit', 'CoreLocation', 'WatchKit'],
-        link: null,
+        link: 'https://github.com/FeivelQutby/BuddyGuard',
+        linkLabel: 'View source on GitHub →',
         role: 'Researcher & Tech Lead · Team Project',
         image: {
             src: '/BuddyGuard/ui.png',
@@ -198,6 +200,53 @@ export const projects: Project[] = [
                 value: 'Gyroscope steering makes the phone part of the waiter’s balance, while haptics add tactile feedback as players catch and handle plates.',
             },
         ],
+    },
+    {
+        id: '04',
+        title: 'JASTIP',
+        desc: 'A Board Game With a Companion App',
+        body: 'JASTIP is a competitive board game where players pack souvenirs into limited luggage, paired with a SwiftUI app that syncs every player’s phone in real time.',
+        tags: ['SwiftUI', 'Firebase', 'Vision', 'Core Motion', 'Board Game'],
+        link: null,
+        role: 'Researcher, Designer & Programmer · Team Project',
+        details: [
+            {
+                label: 'Playtesting',
+                value: 'Iterated through 30+ playtests, reworking turn order, trading, the restock rule, and the weight modifier based on player feedback.',
+            },
+            {
+                label: 'Companion app',
+                value: 'QR code scanning with Vision reveals item weights, and Core Motion reads the phone’s angle to switch between the front and back cameras.',
+            },
+            {
+                label: 'Technology',
+                value: 'SwiftUI, Firebase, Vision, Core Motion.',
+            },
+        ],
+    },
+    {
+        id: '05',
+        title: 'Padu',
+        desc: 'Shared Expense Tracking for Couples',
+        body: 'Padu is an iOS app that helps couples keep track of the expenses they share.',
+        tags: ['SwiftUI', 'Firebase', 'Vision', 'Share Extension'],
+        link: 'https://testflight.apple.com/join/FCrqZv2Y',
+        linkLabel: 'Try it on TestFlight →',
+        role: 'UI & iOS Developer · Team of Three',
+        details: [
+            {
+                label: 'My contribution',
+                value: 'Built much of the SwiftUI interface, including onboarding, invite-based partner pairing, transaction views, and the monthly recap.',
+            },
+            {
+                label: 'Receipt capture',
+                value: 'A Share Extension reads transfer receipts on device with Vision, so expenses can be recorded without manual typing.',
+            },
+            {
+                label: 'Technology',
+                value: 'SwiftUI, Firebase, Vision, Share Extension, Sign in with Apple, Google Sign-In.',
+            },
+        ],
     }
 ]
 
@@ -259,6 +308,8 @@ export default function Projects() {
 
                 const nextHref = isLast ? '#contact' : `#${getSectionId(index + 1)}`
                 const nextLabel = isLast ? 'Get In Touch' : `Next: ${projects[index + 1].title}`
+                // Projects without pictures yet get a text-only page
+                const hasVisuals = Boolean(project.image || project.gallery)
                 const gallery = project.gallery ?? [
                     { id: '02', title: 'Image placeholder' },
                     { id: '03', title: 'Image placeholder' },
@@ -291,8 +342,8 @@ export default function Projects() {
                             </div>
 
                             {/* Image + copy */}
-                            <div className="work-main work-main--feature">
-                                <div className="work-feature-visual">
+                            <div className={`work-main ${hasVisuals ? 'work-main--feature' : 'work-main--text'}`}>
+                                {hasVisuals && <div className="work-feature-visual">
                                     <figure className="work-feature-cover">
                                         {project.image ? (
                                             <div className={`work-feature-image${project.imageSurface === 'paper' ? ' work-feature-image--paper' : ''}`}>
@@ -343,7 +394,7 @@ export default function Projects() {
                                             </figure>
                                         ))}
                                     </div>
-                                </div>
+                                </div>}
 
                                 <div className="work-feature-copy">
                                     <p className="work-desc">{project.body}</p>
@@ -358,7 +409,7 @@ export default function Projects() {
 
                                     {project.link && project.link !== '#' && (
                                         <a href={project.link} target="_blank" rel="noreferrer" className="work-link">
-                                            Read Full Story →
+                                            {project.linkLabel ?? 'Read Full Story →'}
                                         </a>
                                     )}
                                 </div>

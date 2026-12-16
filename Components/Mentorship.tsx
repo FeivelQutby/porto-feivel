@@ -17,7 +17,7 @@ export default function Mentorship() {
 
                 <div className="mentorship-stats" aria-label="Teaching experience">
                     <div className="mentorship-stat">
-                        <strong>70+</strong>
+                        <strong>120+</strong>
                         <span>students taught directly</span>
                     </div>
                     <div className="mentorship-stat">

@@ -31,7 +31,7 @@ Built with Next.js 16, React 19, TypeScript, GSAP, and custom CSS.
 
 The portfolio also documents Feivel's mentoring work at Timedoor Academy, including:
 
-- 70+ students taught directly
+- 120+ students taught directly
 - 200+ learners reached across the wider program
 - Curriculum-aligned lesson plans
 - Hands-on programming exercises

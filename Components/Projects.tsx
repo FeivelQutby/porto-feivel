@@ -212,7 +212,7 @@ export const projects: Project[] = [
         details: [
             {
                 label: 'Playtesting',
-                value: 'Iterated through 30+ playtests, reworking turn order, trading, the restock rule, and the weight modifier based on player feedback.',
+                value: 'Iterated through 30+ playtests with 100+ participants, reworking turn order, trading, the restock rule, and the weight modifier based on player feedback.',
             },
             {
                 label: 'Companion app',
